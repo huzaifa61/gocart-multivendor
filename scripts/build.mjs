@@ -1,0 +1,10 @@
+import { readFile, readdir, mkdir, cp, rm } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+const root=process.cwd();
+for(const name of ['data.js','app.js','storefront.js'])execFileSync(process.execPath,['--check',path.join(root,'public',name)]);
+const seed=JSON.parse(await readFile('public/seed.json','utf8'));if(!seed.products?.length)throw Error('Catalogue is empty');
+const html=await readFile('public/index.html','utf8');for(const match of html.matchAll(/(?:src|href)="(\/(?:assets\/[^"?]+|[^/"?]+\.(?:js|css|svg)))"/g))await readFile(path.join('public',match[1]));
+for(const p of seed.products)if(p.image)await readFile('public/assets/'+p.image+'.webp');
+await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});await cp('public','dist',{recursive:true});
+console.log('GoCart production build ready: static storefront, local data adapter and optimised photography.');

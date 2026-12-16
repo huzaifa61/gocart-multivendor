@@ -1,0 +1,5 @@
+__pycache__/
+*.db
+work/
+test-results/
+.git/
