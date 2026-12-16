@@ -25,7 +25,7 @@ async function api(method, path, body){
   return j;
 }
 const act = async (fn, ok) => { try { await fn(); if (ok) toast(ok); await render(); } catch(e){ toast(e.message); } };
-const go = (tab, arg) => { S.tab = tab; S.arg = arg ?? null; syncRoute(); render().then(() => {window.scrollTo({top:0,behavior:'instant'}); $('#app').focus({preventScroll:true});}); };
+const go = (tab, arg) => { S.tab = tab; S.arg = arg ?? null; syncRoute(); return render().then(() => {window.scrollTo({top:0,behavior:'instant'}); $('#app').focus({preventScroll:true});}); };
 const needLogin = () => { if (S.user) return false; toast('Please log in first'); go('auth'); return true; };
 
 function modal(title, fields, submitLabel, onSubmit, intro){
@@ -94,7 +94,7 @@ function listingModal(kind, d){
     {name:'category', label:'Category', type:'select', value:d && d.category, options:S.cats[kind].map(c => [c, c])},
     {name:'description', label:'Description', type:'textarea', value:d && d.description},
     {name:'price', label:kind==='tasks' ? 'Budget' : 'Price (in the country currency)', type:'number', min:0, value:d && d.price}];
-  if (kind === 'products') f.push({name:'stock', label:'Stock', type:'number', min:0, value:d ? d.stock : 1}, {name:'image',label:'Catalogue photography',type:'select',value:d?.image||'shirt',options:['saree','bottle','tea','tote','shirt','coffee','basket','spices','headphones','sneakers','chair','serum','watch','camera','lamp','skincare','dress','shoes','ceramic','sunglasses'].map(x=>[x,cap(x)])}, {name:'variants',label:'Sizes / options (comma separated)',value:d?.variants?.join(', ')||'Standard'});
+  if (kind === 'products') f.push({name:'stock', label:'Stock', type:'number', min:0, value:d ? d.stock : 1}, {name:'image',label:'Catalogue photography',type:'select',value:d?.image||'shirt',options:[...new Set([d?.image,'saree','bottle','tea','tote','shirt','coffee','basket','spices','headphones','sneakers','chair','serum','watch','camera','lamp','skincare','dress','shoes','ceramic','sunglasses'].filter(Boolean))].map(x=>[x,x.startsWith('catalogue/')?'Current product photography':cap(x)])}, {name:'variants',label:'Sizes / options (comma separated)',value:d?.variants?.join(', ')||'Standard'});
   modal((d ? 'Edit ' : 'New ') + one(kind), [...f, ...locFields(d || {})], d ? 'Save' : 'Publish',
     v => d ? api('PUT', `/api/${kind}/${d.id}`, v) : api('POST', `/api/${kind}`, v));
 }
@@ -185,7 +185,7 @@ const bookRow = (b, provider) => `<div class="card"><div class="row"><b style="f
     (b.status==='completed' ? `<button class="p sm" data-act="open" data-kind="services" data-id="${b.service_id}">Review</button>` : '') +
     `<button class="sm" data-act="report" data-kind="booking" data-id="${b.id}">Report problem</button>`}</div></div>`;
 
-const orderCard = (o, seller) => `<div class="card"><div class="row"><b style="flex:1">#${o.id} ${esc(o.product_title)} &times; ${o.qty}</b><span class="badge ${o.status}">${o.status}</span></div>
+let orderCard = (o, seller) => `<div class="card"><div class="row"><b style="flex:1">#${o.id} ${esc(o.product_title)} &times; ${o.qty}</b><span class="badge ${o.status}">${o.status}</span></div>
   <div class="mute">${seller ? 'Buyer: ' + esc(o.buyer_name) : 'Seller: ' + esc(o.store_name || o.seller_name)} &middot; ${when(o.created)} &middot; ${esc(o.address)}</div>
   <div>${money(o.total, o.currency)}${seller ? ` <span class="mute">&middot; fee ${money(o.fee,o.currency)} &middot; you receive ${money(o.total-o.fee,o.currency)}</span>` : ''}${o.tracking ? ` &middot; <span class="mute">Tracking: ${esc(o.tracking)}</span>` : ''}</div>
   ${timeline(o)}
@@ -490,7 +490,8 @@ async function render(){
   if (u && S.tab === 'admin' && !u.perms.length) S.tab = 'home';
   renderShell();
   try {
-    if (S.tab === 'cart') await viewCart();
+    if (S.tab === 'order') await viewOrder();
+    else if (S.tab === 'cart') await viewCart();
     else if (S.tab === 'checkout') await viewCheckout();
     else if (S.tab === 'account') await viewAccount();
     else if (S.tab === 'workspaces') viewWorkspaces();
