@@ -83,4 +83,3 @@ Object.assign(ACT,{
 // Esc closes search suggestions. Other tabs receive state changes without a reload.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#suggestions')){$('#suggestions').hidden=true;$('#global-q').setAttribute('aria-expanded','false')}});
 window.addEventListener('storage',e=>{if(e.key==='gocart.workspace.v1'){Local.refresh();S.user=Local.user();render()}});
-

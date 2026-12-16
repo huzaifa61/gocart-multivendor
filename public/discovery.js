@@ -26,7 +26,7 @@ viewHome=async()=>{
  const filtered=Object.entries(S.filters).some(([k,v])=>!['country'].includes(k)&&Boolean(v));
  if(extraFilter)document.querySelectorAll('.editorial-hero,.benefit-strip,.category-section,.featured-section,.editorial-banner,.market-promotions,.stores-section,.closing-note').forEach(el=>el.remove());
  if(!filtered&&S.kind==='products'){
-  const p=Local.rows('products',{country:S.filters.country}),newArrivals=[143,146,172,111].map(id=>p.find(x=>x.id===id)).filter(Boolean),trend=[138,149,163,194].map(id=>p.find(x=>x.id===id)).filter(Boolean);
+  const p=Local.rows('products',{country:S.filters.country}),newArrivals=[143,146,172,109].map(id=>p.find(x=>x.id===id)).filter(Boolean),trend=[138,149,163,194].map(id=>p.find(x=>x.id===id)).filter(Boolean);
   $('.editorial-banner')?.insertAdjacentHTML('beforebegin',discoveryCollection('FRESH PERSPECTIVES','Just landed. Already loved.',newArrivals,'A new chapter for your everyday.',browseButton('See new arrivals','','new')));
   list.insertAdjacentHTML('afterend',discoveryCollection('THE CURRENT EDIT','On our radar.',trend,'Standout finds from across the sample catalogue.',browseButton('Explore the edit','','popular')));
   const recent=Local.recent();if(recent.length){const categories=[...new Set(recent.map(x=>x.category))],recommended=p.filter(x=>categories.includes(x.category)&&!recent.some(r=>r.id===x.id)).slice(0,4);if(recommended.length)list.insertAdjacentHTML('afterend',discoveryCollection('CURATED AROUND YOUR CURIOSITY','A little more your style.',recommended,'Inspired by the collections you’ve explored in this browser.'));$('#app').insertAdjacentHTML('beforeend',discoveryCollection('PICK UP WHERE YOU LEFT OFF','Recently viewed.',recent.slice(0,4)))}
