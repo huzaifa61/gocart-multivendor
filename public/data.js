@@ -85,6 +85,12 @@ const Local = (() => {
   for(const p of d.products){p.images ||= [p.image];p.brand ||= d.users.find(u=>u.id===p.seller_id)?.store_name||'GoCart Select';p.subcategory ||= p.category;p.colours ||= ['As pictured'];if(p.colours.length===1&&p.colours[0]==='As pictured'){const colour=p.title.match(/\b(black|white|blue|red|brown|green|pink|yellow)\b/i);if(colour)p.colours=[colour[1][0].toUpperCase()+colour[1].slice(1).toLowerCase()]}p.specifications ||= {Collection:p.category,Brand:p.brand,SKU:'GC-'+p.id,Care:p.category==='Fashion'?'Follow the garment care label':'Follow the included care instructions'};p.return_days ??= ['Beauty','Food & Drink'].includes(p.category)?0:7;p.popularity ??= Math.max(1,p.stock||1);}
   for(const [uid,a] of Object.entries(d.addresses||{})){if(a&&!d.addressBooks[uid]?.length)d.addressBooks[uid]=[{...a,id:crypto.randomUUID(),country:a.country||d.users.find(u=>u.id===+uid)?.country||'India',label:'Home'}]}
   for(const o of d.orders){const p=d.products.find(p=>p.id===o.product_id);o.order_ref ||= 'GC-'+new Date(o.created*1000).getFullYear()+'-'+String(o.id).padStart(6,'0');o.unit_price ??= p?.price||o.total/o.qty;o.image ||= p?.image;o.variant ||= 'Standard';o.return_days ??= p?.return_days??7;o.payment_method ||= 'preview';o.payment_status ||= 'paid';o.subtotal ??= o.total;o.discount ??= 0;o.shipping ??= 0;o.tax_included ??= 0;o.estimated_arrival ||= new Date((o.created+86400*6)*1000).toISOString();}
+  // Retire this listing from existing browser workspaces as well as new catalogues.
+  // Historical order snapshots remain available for order tracking and invoices.
+  d.products=d.products.filter(p=>p.id!==112);
+  for(const key of Object.keys(d.carts||{}))d.carts[key]=d.carts[key].filter(x=>x.id!==112);
+  d.favorites=d.favorites.filter(x=>!(x.kind==='products'&&x.item_id===112));
+  for(const key of Object.keys(d.recentlyViewed||{}))d.recentlyViewed[key]=d.recentlyViewed[key].filter(id=>id!==112);
   d.version=2;
  }
  function postalCheck(postal,country='India'){

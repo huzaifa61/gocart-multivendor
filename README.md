@@ -21,9 +21,9 @@ The Vercel project `workcoretech-4423/gocart-multivendor` is linked to `huzaifa6
 - `public/storefront.js`: GoCart storefront, accessible navigation, detail pages, cart/checkout, account, workspace selection, dashboards and animations.
 - `public/commerce.js`: four-step checkout, predefined payment options, failure/retry states, seller-wise confirmation, order detail views, six-stage tracking, cancellations, returns and paginated sample PDF invoices.
 - `public/discovery.js`: expanded gallery, zoom, specifications, PIN checks, size guides, faceted filters, recent searches, browsing history and vendor operations.
-- `public/catalogue.json`: 100 additional curated product records with 247 locally hosted gallery images, licensed sample data, variants, specifications and seller relationships.
+- `public/catalogue.json`: 99 additional curated product records with 244 locally hosted gallery images, licensed sample data, variants, specifications and seller relationships.
 - `public/data.js`: structured browser data adapter implementing the original API contracts, transactional updates, role scoping, per-workspace carts and localStorage persistence.
-- `public/seed.json`: original non-sensitive sample records. Passwords and password hashes are excluded. A non-destructive versioned migration enriches the catalogue to 120 products and eight independent retail stores, alongside the original tutoring provider. Existing orders, carts and seller edits are preserved.
+- `public/seed.json`: original non-sensitive sample records. Passwords and password hashes are excluded. A non-destructive versioned migration enriches the catalogue to 119 products and eight independent retail stores, alongside the original tutoring provider. Existing orders, carts and seller edits are preserved.
 - `public/assets`: locally hosted WebP photography with source credits and license in `credits.json`.
 - `api/_app.py`, `api/index.py`, `server.py`: retained original Python API, plus safe static file delivery during local development.
 - `tests/marketplace.test.cjs`: catalogue, checkout, totals, stock, cancellation, fulfilment, CRUD, persistence, bookings, offers, support, moderation and permissions.

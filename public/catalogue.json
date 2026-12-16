@@ -470,46 +470,6 @@
     "source_id": 119
   },
   {
-    "id": 112,
-    "title": "Vaseline Men Body and Face Lotion",
-    "category": "Beauty",
-    "subcategory": "Skincare",
-    "brand": "Vaseline",
-    "price": 649,
-    "compare": 750,
-    "description": "Vaseline Men Body and Face Lotion is a specially formulated lotion designed to provide long-lasting moisture to men's skin. It absorbs quickly and helps keep the skin hydrated and healthy.",
-    "specifications": {
-      "Collection": "Skincare",
-      "Brand": "Vaseline",
-      "SKU": "GC-112",
-      "Care": "Follow the included care guide",
-      "In the box": "1 product with care and usage information"
-    },
-    "variants": [
-      "Standard"
-    ],
-    "colours": [
-      "As pictured"
-    ],
-    "stock": 45,
-    "seller_id": 12,
-    "country": "India",
-    "city": "Mumbai",
-    "image": "catalogue/120-0",
-    "images": [
-      "catalogue/120-0",
-      "catalogue/120-1",
-      "catalogue/120-2"
-    ],
-    "image_fit": "contain",
-    "moderation": "visible",
-    "featured_until": 0,
-    "created": 1765864800,
-    "return_days": 0,
-    "popularity": 31,
-    "source_id": 120
-  },
-  {
     "id": 113,
     "title": "Annibale Colombo Bed",
     "category": "Home & Living",

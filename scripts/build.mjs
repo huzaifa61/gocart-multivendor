@@ -6,7 +6,7 @@ for(const name of ['data.js','app.js','storefront.js','commerce.js','discovery.j
 const seed=JSON.parse(await readFile('public/seed.json','utf8'));if(!seed.products?.length)throw Error('Catalogue is empty');
 const html=await readFile('public/index.html','utf8');for(const match of html.matchAll(/(?:src|href)="(\/(?:assets\/[^"?]+|[^/"?]+\.(?:js|css|svg)))"/g))await readFile(path.join('public',match[1]));
 for(const p of seed.products)if(p.image)await readFile('public/assets/'+p.image+'.webp');
-const catalogue=JSON.parse(await readFile('public/catalogue.json','utf8'));if(catalogue.length<100)throw Error('Catalogue expansion is incomplete');
+const catalogue=JSON.parse(await readFile('public/catalogue.json','utf8'));if(catalogue.length<99)throw Error('Catalogue expansion is incomplete');
 for(const p of catalogue)for(const image of p.images)await readFile('public/assets/'+image+'.webp');
 await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});await cp('public','dist',{recursive:true});
 console.log('GoCart production build ready: static storefront, local data adapter and optimised photography.');
